@@ -1,0 +1,477 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: oklch(0.992 0.002 250);
+  --foreground: oklch(0.2 0.02 262);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.965 0.004 250);
+  --muted-foreground: oklch(0.52 0.02 258);
+  --border: oklch(0.9 0.007 255);
+  --primary: oklch(0.56 0.14 164);
+  --primary-hover: oklch(0.5 0.13 164);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-soft: oklch(0.95 0.04 164);
+  --ring: oklch(0.62 0.14 164);
+  --grid: oklch(0.2 0.02 262 / 0.06);
+}
+
+.dark {
+  --background: oklch(0.155 0.01 262);
+  --foreground: oklch(0.96 0.004 250);
+  --card: oklch(0.195 0.012 262);
+  --muted: oklch(0.235 0.012 262);
+  --muted-foreground: oklch(0.7 0.015 258);
+  --border: oklch(0.29 0.012 262);
+  --primary: oklch(0.72 0.15 164);
+  --primary-hover: oklch(0.78 0.14 164);
+  --primary-foreground: oklch(0.17 0.02 170);
+  --primary-soft: oklch(0.3 0.06 164);
+  --ring: oklch(0.72 0.15 164);
+  --grid: oklch(1 0 0 / 0.05);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  ::selection {
+    background: var(--primary-soft);
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ── Text card entrance ─────────────────────────────────────────────── */
+@keyframes card-in {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.94);
+    filter: blur(10px);
+  }
+  60% {
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.9;
+    scale: 1.06;
+  }
+}
+@utility animate-card-in {
+  animation: card-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@utility animate-line-in {
+  animation: line-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-sheen {
+  animation: sheen 1.3s 0.55s ease-in-out both;
+}
+@utility animate-glow {
+  animation: glow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-in,
+  .animate-line-in,
+  .animate-sheen,
+  .animate-glow,
+  .animate-fade-up {
+    animation: none;
+  }
+  .animate-sheen {
+    display: none;
+  }
+}
+
+/* ══ Landing page motion ═══════════════════════════════════════════════ */
+
+/* Hero entrance */
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.animate-blur-in {
+  animation: blur-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Moving gradient on headline text */
+@keyframes gradient-x {
+  to {
+    background-position: 200% center;
+  }
+}
+.text-gradient-animated {
+  background-image: linear-gradient(
+    90deg,
+    var(--primary),
+    oklch(0.78 0.15 175),
+    oklch(0.7 0.14 205),
+    var(--primary)
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradient-x 6s linear infinite;
+}
+
+/* Drifting aurora blobs */
+@keyframes aurora {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  33% {
+    translate: 6% -4%;
+    scale: 1.08;
+  }
+  66% {
+    translate: -5% 5%;
+    scale: 0.95;
+  }
+}
+.animate-aurora {
+  animation: aurora 18s ease-in-out infinite;
+}
+
+/* Rotating light around a border (used on the generator card) */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+.border-beam {
+  position: relative;
+}
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 250deg,
+    var(--primary) 300deg,
+    oklch(0.85 0.14 175) 330deg,
+    transparent 360deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: beam-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+/* Shine sweep on hover (buttons) */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, oklch(1 0 0 / 0.35) 50%, transparent 65%);
+  translate: -120% 0;
+  transition: translate 0.7s ease;
+}
+.btn-shine:hover::after {
+  translate: 120% 0;
+}
+
+/* Infinite marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Scanning line over a QR */
+@keyframes scan {
+  0%,
+  100% {
+    top: 6%;
+  }
+  50% {
+    top: 90%;
+  }
+}
+.animate-scan {
+  animation: scan 3.2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes ping-soft {
+  0% {
+    scale: 0.8;
+    opacity: 0.6;
+  }
+  100% {
+    scale: 2.2;
+    opacity: 0;
+  }
+}
+.animate-ping-soft {
+  animation: ping-soft 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.animate-dash {
+  animation: dash 1.2s linear infinite;
+}
+
+/* Scroll-triggered reveal (progressive enhancement; content stays visible without support) */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  /* Navbar gains a border + shadow once the page scrolls */
+  @keyframes nav-scrolled {
+    to {
+      border-color: var(--border);
+      box-shadow: 0 8px 30px -12px oklch(0 0 0 / 0.12);
+    }
+  }
+  .nav-scroll {
+    animation: nav-scrolled linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+
+/* Smooth FAQ accordion where supported */
+:root {
+  interpolate-size: allow-keywords;
+}
+details.faq::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    content-visibility 0.35s allow-discrete;
+}
+details.faq[open]::details-content {
+  block-size: auto;
+}
+
+/* ── Phone demo: QR → scan → card, 9s loop ──────────────────────────── */
+@keyframes demo-qr {
+  0% { opacity: 0; scale: 0.88; }
+  8%, 52% { opacity: 1; scale: 1; }
+  58%, 100% { opacity: 0; scale: 0.94; }
+}
+@keyframes demo-frame {
+  0%, 24% { opacity: 0; scale: 1.15; }
+  30%, 52% { opacity: 1; scale: 1; }
+  57%, 100% { opacity: 0; scale: 1; }
+}
+@keyframes demo-scan {
+  0%, 29% { top: 10%; opacity: 0; }
+  31% { opacity: 1; }
+  50% { top: 86%; opacity: 1; }
+  53%, 100% { top: 86%; opacity: 0; }
+}
+@keyframes demo-flash {
+  0%, 53% { opacity: 0; }
+  55.5% { opacity: 0.85; }
+  61%, 100% { opacity: 0; }
+}
+@keyframes demo-card {
+  0%, 56% { opacity: 0; translate: 0 48px; scale: 0.94; filter: blur(6px); }
+  65%, 94% { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+  100% { opacity: 0; translate: 0 0; scale: 1; filter: blur(0); }
+}
+@keyframes demo-step-1 {
+  0%, 26% { opacity: 1; }
+  30%, 96% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+@keyframes demo-step-2 {
+  0%, 26% { opacity: 0.45; }
+  30%, 54% { opacity: 1; }
+  58%, 100% { opacity: 0.45; }
+}
+@keyframes demo-step-3 {
+  0%, 54% { opacity: 0.45; }
+  58%, 96% { opacity: 1; }
+  100% { opacity: 0.45; }
+}
+@keyframes demo-bar-1 {
+  0% { transform: scaleX(0); }
+  27% { transform: scaleX(1); opacity: 1; }
+  30%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes demo-bar-2 {
+  0%, 28% { transform: scaleX(0); opacity: 1; }
+  55% { transform: scaleX(1); opacity: 1; }
+  58%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes demo-bar-3 {
+  0%, 56% { transform: scaleX(0); opacity: 1; }
+  96% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.demo-qr { animation: demo-qr 9s ease-in-out infinite; }
+.demo-frame { animation: demo-frame 9s ease-out infinite; }
+.demo-scan { animation: demo-scan 9s ease-in-out infinite; }
+.demo-flash { animation: demo-flash 9s ease-out infinite; }
+.demo-card { animation: demo-card 9s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.demo-step-1 { animation: demo-step-1 9s linear infinite; }
+.demo-step-2 { animation: demo-step-2 9s linear infinite; }
+.demo-step-3 { animation: demo-step-3 9s linear infinite; }
+.demo-bar-1 { animation: demo-bar-1 9s linear infinite; }
+.demo-bar-2 { animation: demo-bar-2 9s linear infinite; }
+.demo-bar-3 { animation: demo-bar-3 9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blur-in,
+  .text-gradient-animated,
+  .animate-aurora,
+  .border-beam::before,
+  .animate-marquee,
+  .animate-scan,
+  .animate-float,
+  .animate-ping-soft,
+  .animate-dash,
+  .reveal,
+  .nav-scroll,
+  [class*="demo-"] {
+    animation: none !important;
+  }
+  .demo-card,
+  .demo-flash,
+  .demo-scan,
+  .demo-frame {
+    opacity: 0;
+  }
+}
