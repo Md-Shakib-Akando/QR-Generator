@@ -1,5 +1,4 @@
 import { Quote } from "lucide-react";
-import { CopyTextButton } from "@/components/view/CopyTextButton";
 import { cn } from "@/lib/utils";
 
 /** Animated card that presents text shared through a QR code. */
@@ -19,7 +18,7 @@ export function TextCard({ text }: { text: string }) {
           className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-primary/10 blur-2xl"
         />
 
-        <div className="relative px-7 pt-7 pb-6 sm:px-9 sm:pt-9">
+        <div className="relative px-7 py-8 sm:px-9 sm:py-10">
           <span className="animate-line-in flex size-10 items-center justify-center rounded-2xl bg-primary-soft text-primary">
             <Quote className="size-[18px] fill-current" />
           </span>
@@ -42,13 +41,6 @@ export function TextCard({ text }: { text: string }) {
             ))}
           </p>
         </div>
-
-        <div
-          className="animate-line-in relative px-4 pb-4 sm:px-5 sm:pb-5"
-          style={{ animationDelay: `${520 + Math.min(lines.length, 14) * 70}ms` }}
-        >
-          <CopyTextButton text={text} />
-        </div>
       </div>
     </div>
   );
@@ -59,7 +51,6 @@ export function TextCardSkeleton() {
     <div className="space-y-5 rounded-[30px] border bg-card p-7" aria-busy>
       <div className="size-10 animate-pulse rounded-2xl bg-muted" />
       <div className="h-24 animate-pulse rounded-xl bg-muted" />
-      <div className="h-12 animate-pulse rounded-xl bg-muted" />
     </div>
   );
 }

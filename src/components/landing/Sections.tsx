@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import {
-  Copy,
   Link2,
   Lock,
   Mail,
@@ -88,9 +87,6 @@ function TextCardVisual() {
           <br />
           Password: sunrise2026
         </p>
-        <div className="mt-3 flex h-7 items-center justify-center gap-1.5 rounded-lg bg-foreground text-[11px] font-medium text-background">
-          <Copy className="size-3" /> Copy text
-        </div>
       </div>
     </div>
   );
@@ -176,7 +172,7 @@ export function Features() {
           <BentoCard
             className="lg:col-span-2"
             title="Beautiful text cards"
-            body="Text QR codes open a clean, animated card with your message and one‑tap copy."
+            body="Text QR codes open a clean, animated card that shows your message beautifully."
           >
             <TextCardVisual />
           </BentoCard>
@@ -287,9 +283,6 @@ function PhoneDemo() {
                   <br />
                   Password: sunrise2026
                 </p>
-                <div className="mt-4 flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b0d12] text-sm font-medium text-white">
-                  <Copy className="size-4" /> Copy text
-                </div>
               </div>
             </div>
           </div>
@@ -356,7 +349,7 @@ const FAQS = [
   },
   {
     q: "What happens when someone scans a text QR code?",
-    a: "Their phone opens a clean card showing your message, with a button to copy it.",
+    a: "Their phone opens a clean, animated card showing your message.",
   },
   {
     q: "Should I download PNG or SVG?",
